@@ -1,0 +1,672 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand: #1a3a5c;
+  --accent: #c8813a;
+  --accent2: #3a8c6e;
+  --muted: #f5f3ef;
+  --border: rgba(0,0,0,0.1);
+}
+
+body { font-family: 'Sora', var(--font-sans), sans-serif; }
+
+#app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  min-height: 100vh;
+}
+
+.header {
+  border-bottom: 2px solid var(--color-border-tertiary);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.header-icon {
+  width: 40px; height: 40px;
+  background: var(--color-background-info);
+  border-radius: var(--border-radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.header p {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.progress-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.progress-step {
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--color-border-tertiary);
+  transition: background 0.4s;
+}
+
+.progress-step.done { background: var(--color-text-success); }
+.progress-step.active { background: var(--color-text-info); }
+
+.progress-label {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  margin-left: 6px;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.bubble {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.bubble.user { flex-direction: row-reverse; }
+
+.avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; font-weight: 500;
+}
+
+.avatar.bot {
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  font-size: 14px;
+}
+
+.avatar.user-av {
+  background: var(--color-background-success);
+  color: var(--color-text-success);
+}
+
+.msg {
+  max-width: 88%;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-text-primary);
+}
+
+.bubble.bot .msg {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) var(--border-radius-lg);
+  padding: 0.75rem 1rem;
+}
+
+.bubble.user .msg {
+  background: var(--color-background-info);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg) 0 var(--border-radius-lg) var(--border-radius-lg);
+  padding: 0.75rem 1rem;
+  color: var(--color-text-info);
+}
+
+.msg strong { font-weight: 500; }
+
+.msg .tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.msg .tag-phase {
+  background: var(--color-background-warning);
+  color: var(--color-text-warning);
+}
+
+.quick-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.5rem;
+}
+
+.qopt {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.qopt:hover {
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-primary);
+}
+
+.input-area {
+  border-top: 0.5px solid var(--color-border-tertiary);
+  padding-top: 1rem;
+}
+
+.input-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.6rem 0.75rem;
+  font-size: 13.5px;
+  font-family: inherit;
+  line-height: 1.5;
+  min-height: 44px;
+  max-height: 160px;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  transition: border 0.15s;
+}
+
+textarea:focus { outline: none; border-color: var(--color-border-primary); }
+textarea::placeholder { color: var(--color-text-tertiary); }
+
+.send-btn {
+  width: 38px; height: 38px;
+  border-radius: var(--border-radius-md);
+  border: none;
+  background: var(--color-text-info);
+  color: #fff;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+  font-size: 16px;
+}
+
+.send-btn:hover { opacity: 0.85; }
+.send-btn:disabled { opacity: 0.4; cursor: default; }
+
+.hint-text {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-top: 6px;
+}
+
+/* RESULTADO FINAL */
+.result-card {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  margin-top: 0.5rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.result-section {
+  padding: 1rem 1.25rem;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+
+.result-section:last-child { border-bottom: none; }
+
+.result-section h3 {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.5rem;
+}
+
+.result-section p, .result-section li {
+  font-size: 13.5px;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+.result-section ul { padding-left: 1.2rem; }
+.result-section li { margin-bottom: 0.3rem; }
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.25rem;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.badge-info { background: var(--color-background-info); color: var(--color-text-info); }
+.badge-warn { background: var(--color-background-warning); color: var(--color-text-warning); }
+.badge-succ { background: var(--color-background-success); color: var(--color-text-success); }
+
+.result-header {
+  background: var(--color-background-secondary);
+  padding: 0.75rem 1.25rem;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.result-header span { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+
+.actions-row {
+  display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap;
+}
+
+.action-btn {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.action-btn:hover {
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+}
+
+.action-btn.primary {
+  background: var(--color-text-info);
+  color: #fff;
+  border-color: transparent;
+}
+
+.action-btn.primary:hover { opacity: 0.88; }
+
+.typing-dots {
+  display: inline-flex; gap: 3px; align-items: center; padding: 2px 0;
+}
+.typing-dots span {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--color-text-tertiary);
+  animation: dot 1s infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { 0%,80%,100%{transform:scale(1)} 40%{transform:scale(1.4)} }
+
+.divider-label {
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  position: relative;
+  margin: 0.5rem 0;
+}
+.divider-label::before, .divider-label::after {
+  content: '';
+  position: absolute;
+  top: 50%; height: 0.5px;
+  background: var(--color-border-tertiary);
+  width: 38%;
+}
+.divider-label::before { left: 0; }
+.divider-label::after { right: 0; }
+</style>
+
+<div id="app">
+  <div class="header">
+    <div class="header-icon">🔍</div>
+    <div>
+      <h1>Asistente de Definición del Problema — Investigación de Mercados</h1>
+      <p>Primera etapa: contextualización, estructura y preguntas de investigación</p>
+    </div>
+  </div>
+
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-step active" id="ps1"></div>
+    <div class="progress-step" id="ps2"></div>
+    <div class="progress-step" id="ps3"></div>
+    <div class="progress-step" id="ps4"></div>
+    <div class="progress-step" id="ps5"></div>
+    <div class="progress-step" id="ps6"></div>
+    <span class="progress-label" id="progressLabel">Contexto organizacional</span>
+  </div>
+
+  <div class="chat-area" id="chatArea"></div>
+
+  <div class="input-area" id="inputArea">
+    <div class="input-wrap">
+      <textarea id="userInput" placeholder="Escribe tu respuesta aquí..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+    </div>
+    <p class="hint-text">Enter para enviar · Shift+Enter para nueva línea</p>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+  {
+    id: 'org',
+    label: 'Contexto organizacional',
+    phase: 'Contexto',
+    question: '¡Bienvenido al asistente de definición del problema de investigación de mercados!\n\nVamos a construir juntos una estructura sólida, comenzando desde el contexto. \n\n<strong>¿A qué organización, empresa o institución pertenece esta investigación?</strong> Cuéntame brevemente: nombre, sector, tamaño aproximado y a qué se dedica.',
+    hint: 'Ej: empresa de retail, startup tecnológica, organización sin fines de lucro...',
+    opts: []
+  },
+  {
+    id: 'sintoma',
+    label: 'Síntoma / situación',
+    phase: 'Problema',
+    question: 'Entendido. Ahora necesito conocer <strong>qué está pasando concretamente</strong>.\n\n¿Cuál es el síntoma o situación que motivó iniciar esta investigación? Describe el problema tal como se percibe hoy (puede ser una caída en ventas, una queja recurrente, una oportunidad observada, un cambio en el entorno, etc.).',
+    hint: 'Sé específico: ¿qué se ve diferente, peor o incierto comparado con antes o con lo esperado?',
+    opts: ['Caída en ventas o participación de mercado', 'Cambio en comportamiento del consumidor', 'Lanzamiento de nuevo producto/servicio', 'Incremento de quejas o insatisfacción', 'Cambio competitivo o del entorno']
+  },
+  {
+    id: 'decision',
+    label: 'Decisión administrativa',
+    phase: 'Problema AD',
+    question: 'Claro. Ahora identifiquemos el <strong>problema de decisión administrativa</strong> — es decir, ¿qué decisión concreta debe tomar el gerente o directivo responsable?\n\nEste es el núcleo del problema desde la perspectiva del tomador de decisiones:\n• ¿Qué acción está evaluando emprender?\n• ¿Qué debe decidir hacer, cambiar o mantener?\n\nFormula la decisión comenzando con <em>"¿Debería...?"</em>',
+    hint: 'Ejemplo: "¿Debería la empresa relanzar el producto en un nuevo segmento de mercado?"',
+    opts: ['¿Debería lanzar/modificar un producto o servicio?', '¿Debería cambiar la estrategia de precios?', '¿Debería ingresar a un nuevo mercado o segmento?', '¿Debería cambiar la estrategia de comunicación?', '¿Debería rediseñar la experiencia del cliente?']
+  },
+  {
+    id: 'info',
+    label: 'Necesidad de información',
+    phase: 'Problema IR',
+    question: 'Bien. Para transformar ese problema administrativo en un <strong>problema de investigación</strong>, necesito saber qué información le falta al decisor.\n\n¿Qué NO se sabe actualmente y que sería indispensable para tomar esa decisión? ¿Qué aspectos del mercado, el consumidor o la competencia son inciertos?',
+    hint: 'Piensa en: ¿qué información, si la tuvieras, te permitiría tomar la decisión con mayor confianza?',
+    opts: []
+  },
+  {
+    id: 'alcance',
+    label: 'Alcance y criterios',
+    phase: 'Enfoque',
+    question: 'Excelente. Casi llegamos al enfoque. Necesito establecer <strong>límites y criterios del estudio</strong>.\n\nResponde estas tres preguntas breves:\n1. ¿Quién es la <strong>unidad de análisis</strong>? (consumidores, empresas, usuarios, empleados...)\n2. ¿Cuál es el <strong>alcance geográfico</strong>? (ciudad, región, país, online...)\n3. ¿Hay alguna <strong>restricción de tiempo, presupuesto o acceso</strong> relevante?',
+    hint: 'Puedes responderlas en un solo párrafo.',
+    opts: []
+  },
+  {
+    id: 'objetivo',
+    label: 'Objetivo general',
+    phase: 'Enfoque',
+    question: '¡Muy bien! Con todo lo anterior, ayúdame a confirmar el <strong>objetivo general de la investigación</strong>.\n\n¿Cuál sería, en una oración, el propósito central del estudio? Puedes usar este formato:\n\n<em>"Determinar / Identificar / Analizar / Comprender [qué] en [quién/dónde] para [para qué]."</em>\n\nO simplemente descríbelo con tus palabras y yo lo estructuraré.',
+    hint: 'Un buen objetivo general da dirección a toda la investigación.',
+    opts: ['Determinar los factores que influyen en...', 'Identificar las necesidades y expectativas de...', 'Analizar el comportamiento de compra de...', 'Evaluar la percepción de los clientes sobre...', 'Comprender las razones de abandono/cambio de...']
+  }
+];
+
+let step = 0;
+let answers = {};
+let botTyping = false;
+
+function init() {
+  addBotMessage(STEPS[0].question, STEPS[0].opts, STEPS[0].hint);
+}
+
+function addBotMessage(text, opts = [], hint = '') {
+  const chat = document.getElementById('chatArea');
+  
+  // typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'bubble bot';
+  typing.id = 'typing';
+  typing.innerHTML = `<div class="avatar bot">🔍</div><div class="msg"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  chat.appendChild(typing);
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    const div = document.createElement('div');
+    div.className = 'bubble bot';
+    
+    let optsHtml = '';
+    if (opts.length > 0) {
+      optsHtml = `<div class="quick-opts">${opts.map(o => `<button class="qopt" onclick="selectOpt(this)">${o}</button>`).join('')}</div>`;
+    }
+    
+    div.innerHTML = `
+      <div class="avatar bot">🔍</div>
+      <div class="msg">
+        ${STEPS[step] ? `<span class="tag tag-phase">${STEPS[step].phase}</span><br>` : ''}
+        ${text.replace(/\n/g, '<br>')}
+        ${optsHtml}
+      </div>`;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    botTyping = false;
+  }, 700 + Math.random() * 400);
+}
+
+function addUserMessage(text) {
+  const chat = document.getElementById('chatArea');
+  const div = document.createElement('div');
+  div.className = 'bubble user';
+  div.innerHTML = `<div class="avatar user-av">Yo</div><div class="msg">${text.replace(/\n/g, '<br>')}</div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function selectOpt(btn) {
+  const text = btn.textContent;
+  document.getElementById('userInput').value = text;
+  sendMessage();
+}
+
+function sendMessage() {
+  if (botTyping) return;
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+  
+  input.value = '';
+  input.style.height = 'auto';
+  botTyping = true;
+  
+  addUserMessage(text);
+  answers[STEPS[step].id] = text;
+  step++;
+  
+  updateProgress();
+  
+  if (step < STEPS.length) {
+    addBotMessage(STEPS[step].question, STEPS[step].opts || [], STEPS[step].hint);
+  } else {
+    showResult();
+  }
+}
+
+function updateProgress() {
+  const labels = ['Contexto organizacional', 'Síntoma / situación', 'Problema AD', 'Problema de investigación', 'Alcance y criterios', 'Objetivo general', 'Resultado'];
+  for (let i = 0; i < 6; i++) {
+    const el = document.getElementById('ps' + (i+1));
+    if (i < step) el.classList.add('done'), el.classList.remove('active');
+    else if (i === step) el.classList.add('active'), el.classList.remove('done');
+    else el.classList.remove('done', 'active');
+  }
+  if (step < labels.length) {
+    document.getElementById('progressLabel').textContent = labels[Math.min(step, labels.length-1)];
+  }
+}
+
+function showResult() {
+  setTimeout(() => {
+    const chat = document.getElementById('chatArea');
+    
+    // Summary bot message
+    const summMsg = document.createElement('div');
+    summMsg.className = 'bubble bot';
+    summMsg.innerHTML = `<div class="avatar bot">🔍</div><div class="msg"><span class="tag tag-phase">Resultado</span><br>¡Excelente trabajo! Tengo toda la información necesaria. He construido la <strong>estructura del problema y el enfoque de investigación</strong>. A continuación te presento el esquema completo con las preguntas de investigación derivadas.</div>`;
+    chat.appendChild(summMsg);
+
+    // Result card
+    const org = answers.org || '';
+    const sintoma = answers.sintoma || '';
+    const decision = answers.decision || '';
+    const info = answers.info || '';
+    const alcance = answers.alcance || '';
+    const objetivo = answers.objetivo || '';
+
+    // Generate research questions
+    const questions = generateQuestions(decision, info, alcance);
+
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.innerHTML = `
+      <div class="result-header">
+        <span>Estructura del Problema de Investigación de Mercados</span>
+      </div>
+
+      <div class="result-section">
+        <h3>1. Contexto organizacional</h3>
+        <p>${org}</p>
+      </div>
+
+      <div class="result-section">
+        <h3>2. Síntoma / situación detonante</h3>
+        <p>${sintoma}</p>
+      </div>
+
+      <div class="result-section">
+        <h3>3. Problema de decisión administrativa (PDA)</h3>
+        <p><em>${decision}</em></p>
+        <div class="badge-row" style="margin-top:8px">
+          <span class="badge badge-warn">Perspectiva del decisor</span>
+          <span class="badge badge-warn">Orientado a la acción</span>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h3>4. Problema de investigación (PI)</h3>
+        <p>${info}</p>
+        <div class="badge-row" style="margin-top:8px">
+          <span class="badge badge-info">Orientado a la información</span>
+          <span class="badge badge-info">Base del diseño metodológico</span>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h3>5. Alcance y criterios del estudio</h3>
+        <p>${alcance}</p>
+      </div>
+
+      <div class="result-section">
+        <h3>6. Objetivo general de la investigación</h3>
+        <p><strong>${objetivo}</strong></p>
+      </div>
+
+      <div class="result-section">
+        <h3>7. Preguntas de investigación (enfoque)</h3>
+        <ul>
+          ${questions.map(q => `<li>${q}</li>`).join('')}
+        </ul>
+        <div class="badge-row" style="margin-top:10px">
+          <span class="badge badge-succ">Guían el diseño</span>
+          <span class="badge badge-succ">Exploratorias / Descriptivas / Causales</span>
+        </div>
+      </div>
+
+      <div class="result-section" style="background: var(--color-background-secondary);">
+        <h3>Próximos pasos recomendados</h3>
+        <ul>
+          <li>Definir los componentes del modelo del problema (variables clave)</li>
+          <li>Determinar el tipo de investigación: exploratoria, descriptiva o causal</li>
+          <li>Diseñar el plan de investigación (fuentes, métodos, muestra)</li>
+          <li>Establecer hipótesis de trabajo (si aplica)</li>
+        </ul>
+        <div class="actions-row">
+          <button class="action-btn primary" onclick="sendPrompt('Ahora ayúdame a definir las hipótesis y variables clave para esta investigación de mercados')">Continuar con hipótesis y variables ↗</button>
+          <button class="action-btn" onclick="sendPrompt('¿Qué tipo de investigación (exploratoria, descriptiva o causal) es más apropiada para este problema?')">¿Qué tipo de investigación usar? ↗</button>
+          <button class="action-btn" onclick="restart()">Reiniciar</button>
+        </div>
+      </div>
+    `;
+
+    chat.appendChild(card);
+    chat.scrollTop = chat.scrollHeight;
+    document.getElementById('inputArea').style.display = 'none';
+    botTyping = false;
+  }, 900);
+}
+
+function generateQuestions(decision, info, alcance) {
+  const base = [
+    `¿Cuáles son las características, necesidades y expectativas del público objetivo identificado?`,
+    `¿Qué factores influyen en el comportamiento y proceso de decisión de los consumidores relevantes para la problemática planteada?`,
+    `¿Cuál es el nivel de satisfacción, percepción e imagen actual relacionado con la situación de decisión?`,
+    `¿Qué variables del entorno competitivo, cultural o económico condicionan la decisión administrativa?`,
+    `¿Cuál es la disposición del mercado objetivo frente a las alternativas de acción identificadas?`
+  ];
+  
+  // Personalize first question based on decision
+  if (decision && decision.toLowerCase().includes('lanzar')) {
+    base[0] = `¿Qué necesidades insatisfechas existen en el segmento objetivo que justificarían un lanzamiento?`;
+  } else if (decision && decision.toLowerCase().includes('precio')) {
+    base[0] = `¿Cuál es la sensibilidad al precio y la disposición a pagar del segmento objetivo?`;
+  } else if (decision && (decision.toLowerCase().includes('mercado') || decision.toLowerCase().includes('segmento'))) {
+    base[0] = `¿Qué características y tamaño tiene el nuevo mercado o segmento que se evalúa ingresar?`;
+  }
+  
+  // Add info-based question
+  if (info) {
+    base[2] = `¿Cómo se puede obtener información confiable sobre: ${info.substring(0, 80)}${info.length > 80 ? '...' : ''}?`;
+  }
+  
+  return base;
+}
+
+function restart() {
+  step = 0;
+  answers = {};
+  botTyping = false;
+  document.getElementById('chatArea').innerHTML = '';
+  document.getElementById('inputArea').style.display = '';
+  updateProgress();
+  init();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+}
+
+init();
+</script>
